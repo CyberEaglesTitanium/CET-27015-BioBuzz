@@ -46,7 +46,7 @@ public class TeleOpRebirth extends LinearOpMode {
     public boolean transferToggle = false;
     public boolean typeToggle = true;
 
-    public double currentVel = 1416;
+    public double currentVel = 3250;
     public double velPresetOff = 0;
 
     // i guess we countin game pieces now
@@ -108,6 +108,7 @@ public class TeleOpRebirth extends LinearOpMode {
 //        shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
         shooterServo = hardwareMap.get(Servo.class, "shooterServo");
         shooterServo.setDirection(Servo.Direction.REVERSE);
+        shooterLight = hardwareMap.get(Servo.class, "shooterLight");
 
         turretServo = hardwareMap.get(CRServo.class, "turretServo");
         turretTransfer = hardwareMap.get(DcMotor.class, "turretTransfer");
@@ -172,13 +173,15 @@ public class TeleOpRebirth extends LinearOpMode {
                 // shooterMotor.setVelocity(currentVel);
                 // shooterMotor2.setVelocity(currentVel);
 
-                shooter.setRPM(3250);
+                shooter.setRPM(currentVel);
+                shooterLight.setPosition(0.5);
             } else {
                 //    limelight.pipelineSwitch(0);
                 // shooterMotor.setVelocity(0);
                 // shooterMotor2.setVelocity(0);
 
                 shooter.stopMotor();
+                shooterLight.setPosition(0.277);
             }
 
             if (transferToggle && !reverseToggle) {
@@ -230,10 +233,10 @@ public class TeleOpRebirth extends LinearOpMode {
 //                currentVel += 236;
 //            } else if (gamepad1.dpadDownWasPressed() && currentVel > 0) {
 //                currentVel -= 236;
-            /*}*/  if (gamepad2.dpadUpWasPressed() && currentVel < 2360) {
-                currentVel += 47.2;
-            } else if (gamepad2.dpadDownWasPressed() && currentVel > 0) {
-                currentVel -= 47.2;
+            /*}*/  if (gamepad2.dpadUpWasPressed() && currentVel < 3250) {
+                currentVel += 250;
+            } else if (gamepad2.dpadDownWasPressed() && currentVel > 2500) {
+                currentVel -= 250;
             }
 
             if (gamepad2.aWasPressed()) {

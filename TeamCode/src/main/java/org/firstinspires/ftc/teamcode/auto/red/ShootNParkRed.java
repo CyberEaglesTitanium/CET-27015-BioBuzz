@@ -23,6 +23,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.meta.FlywheelClass;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Shoot!!")
@@ -38,8 +39,7 @@ public class ShootNParkRed extends OpMode {
     private final Pose point2Control1 = poseFactory.of(19, 33, 0);
 
     // motors
-    public DcMotorEx shooterMotor1;
-    public DcMotorEx shooterMotor2;
+    FlywheelClass shooter = new FlywheelClass();
     public Servo shooterServo;
 
     public DcMotor turretTransfer;
@@ -69,8 +69,7 @@ public class ShootNParkRed extends OpMode {
             waitMs(1000),
             sequential(
                     instant(() -> {
-                        shooterMotor1.setVelocity(1416);
-                        shooterMotor2.setVelocity(1416);
+                        shooter.setRPM(3000);
                     }),
                     waitMs(2500),
                     instant(() -> {
@@ -82,8 +81,7 @@ public class ShootNParkRed extends OpMode {
                     }),
                     waitMs(2500),
                     instant(() -> {
-                            shooterMotor1.setVelocity(0);
-                            shooterMotor2.setVelocity(0);
+                            shooter.stopMotor();
                             intakeMotor.setPower(0);
                             turretTransfer.setPower(0);
                     })
@@ -112,12 +110,7 @@ public class ShootNParkRed extends OpMode {
 
     @Override
     public void init() {
-        shooterMotor1 = hardwareMap.get(DcMotorEx.class, "shootMotor");
-        shooterMotor2 = hardwareMap.get(DcMotorEx.class, "shootMotor2");
-        shooterMotor1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
-        shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooter.init(hardwareMap);
         shooterServo = hardwareMap.get(Servo.class, "shooterServo");
         shooterServo.setDirection(Servo.Direction.REVERSE);
 
