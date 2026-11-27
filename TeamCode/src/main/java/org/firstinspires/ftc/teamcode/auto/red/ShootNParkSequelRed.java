@@ -37,7 +37,6 @@ public class ShootNParkSequelRed extends OpMode {
     private final Pose point2 = poseFactory.of(14, 124, 0);
 
     // motors
-    FlywheelClass shooter = new FlywheelClass();
 
     public DcMotorEx shooterMotor1;
     public DcMotorEx shooterMotor2;
@@ -70,7 +69,8 @@ public class ShootNParkSequelRed extends OpMode {
             waitMs(15000),
             sequential(
                     instant(() -> {
-                        shooter.setRPM(3250);
+                        shooterMotor1.setVelocity(1416);
+                        shooterMotor2.setVelocity(1416);
                     }),
                     waitMs(2500),
                     instant(() -> {
@@ -82,7 +82,8 @@ public class ShootNParkSequelRed extends OpMode {
                     }),
                     waitMs(2500),
                     instant(() -> {
-                            shooter.stopMotor();
+                            shooterMotor1.setVelocity(0);
+                            shooterMotor2.setVelocity(0);
                             intakeMotor.setPower(0);
                             turretTransfer.setPower(0);
                     })
@@ -111,7 +112,12 @@ public class ShootNParkSequelRed extends OpMode {
 
     @Override
     public void init() {
-        shooter.init(hardwareMap);
+        shooterMotor1 = hardwareMap.get(DcMotorEx.class, "shootMotor");
+        shooterMotor2 = hardwareMap.get(DcMotorEx.class, "shootMotor2");
+        shooterMotor1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooterMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooterMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         shooterServo = hardwareMap.get(Servo.class, "shooterServo");
         shooterServo.setDirection(Servo.Direction.REVERSE);
