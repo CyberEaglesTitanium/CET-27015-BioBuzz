@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.teamcode.meta.FlywheelClass;
 
 @TeleOp (name = "TeleOp^3")
 public class TeleOpRebirth extends LinearOpMode {
@@ -23,9 +24,11 @@ public class TeleOpRebirth extends LinearOpMode {
     private DcMotorEx backLeft;
     private DcMotorEx backRight;
 
-    public DcMotorEx shooterMotor;
-    // my god there's two of them
-    public DcMotorEx shooterMotor2;
+    FlywheelClass shooter = new FlywheelClass();
+
+//    public DcMotorEx shooterMotor;
+//    // my god there's two of them
+//    public DcMotorEx shooterMotor2;
     public Servo shooterServo;
     public Servo shooterLight;
 
@@ -88,6 +91,8 @@ public class TeleOpRebirth extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        shooter.init(hardwareMap);
+
         frontLeft = hardwareMap.get(DcMotorEx.class, "frontLeft");
         frontRight = hardwareMap.get(DcMotorEx.class, "frontRight");
         backLeft = hardwareMap.get(DcMotorEx.class, "backLeft");
@@ -95,12 +100,12 @@ public class TeleOpRebirth extends LinearOpMode {
 
         backLeft.setDirection(DcMotorEx.Direction.REVERSE);
 
-        shooterMotor = hardwareMap.get(DcMotorEx.class, "shootMotor");
-        shooterMotor2 = hardwareMap.get(DcMotorEx.class, "shootMotor2");
-        shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
+//        shooterMotor = hardwareMap.get(DcMotorEx.class, "shootMotor");
+//        shooterMotor2 = hardwareMap.get(DcMotorEx.class, "shootMotor2");
+//        shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//        shooterMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//        shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+//        shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
         shooterServo = hardwareMap.get(Servo.class, "shooterServo");
         shooterServo.setDirection(Servo.Direction.REVERSE);
 
@@ -123,7 +128,8 @@ public class TeleOpRebirth extends LinearOpMode {
 
         waitForStart();
         while(opModeIsActive()) {
-            telemetry.addData("Shooter Velocity", currentVel);
+            telemetry.addData("Shooter RPM", shooter.getRPMMotor2());
+            telemetry.update();
 
             double leftFrontPower;
             double rightFrontPower;
@@ -163,12 +169,16 @@ public class TeleOpRebirth extends LinearOpMode {
 
             if (toggle) {
                 //    locatify();
-                shooterMotor.setVelocity(currentVel);
-                shooterMotor2.setVelocity(currentVel);
+                // shooterMotor.setVelocity(currentVel);
+                // shooterMotor2.setVelocity(currentVel);
+
+                shooter.setRPM(3250);
             } else {
                 //    limelight.pipelineSwitch(0);
-                shooterMotor.setVelocity(0);
-                shooterMotor2.setVelocity(0);
+                // shooterMotor.setVelocity(0);
+                // shooterMotor2.setVelocity(0);
+
+                shooter.stopMotor();
             }
 
             if (transferToggle && !reverseToggle) {
