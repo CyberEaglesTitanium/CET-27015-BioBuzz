@@ -1,9 +1,8 @@
-package org.firstinspires.ftc.teamcode.auto.red;
+package org.firstinspires.ftc.teamcode.auto;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -25,19 +24,19 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Shoot!!")
-public class ShootNParkRed extends OpMode {
+@Autonomous(name = "Shoot!! With compatibility!!!")
+public class ShootNParkSequel extends OpMode {
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(36, 9, 0);
-    private final Pose path1 = poseFactory.of(30, 12, 50);
-    private final Pose point2Start = poseFactory.of(30, 12, 50);
-    private final Pose point2 = poseFactory.of(14, 90, 0);
-    private final Pose point2Control1 = poseFactory.of(19, 33, 0);
+    private final Pose start = poseFactory.of(36, 136, 0);
+    private final Pose path1 = poseFactory.of(30, 131, 312);
+    private final Pose point2Start = poseFactory.of(30, 131, 312);
+    private final Pose point2 = poseFactory.of(14, 124, 0);
 
     // motors
+
     public DcMotorEx shooterMotor1;
     public DcMotorEx shooterMotor2;
     public Servo shooterServo;
@@ -58,7 +57,7 @@ public class ShootNParkRed extends OpMode {
     }
 
     public Path path2() {
-        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
     }
 
     Command launch = sequential(
@@ -66,7 +65,7 @@ public class ShootNParkRed extends OpMode {
                 flowerRamp1.setPosition(0.2215);
                 flowerRamp2.setPosition(0.7785);
             }),
-            waitMs(1000),
+            waitMs(15000),
             sequential(
                     instant(() -> {
                         shooterMotor1.setVelocity(1416);
@@ -118,6 +117,7 @@ public class ShootNParkRed extends OpMode {
         shooterMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         shooterMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
         shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
+
         shooterServo = hardwareMap.get(Servo.class, "shooterServo");
         shooterServo.setDirection(Servo.Direction.REVERSE);
 

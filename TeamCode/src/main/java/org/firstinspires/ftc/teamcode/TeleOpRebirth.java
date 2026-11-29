@@ -36,7 +36,6 @@ public class TeleOpRebirth extends LinearOpMode {
     public DcMotor turretTransfer;
 
     public Servo flowerRamp1;
-    public Servo flowerRamp2;
 
     public DcMotorEx intakeMotor;
 
@@ -116,8 +115,6 @@ public class TeleOpRebirth extends LinearOpMode {
 //        magLimit = hardwareMap.get(DigitalChannel.class, "magLimit");
 
         flowerRamp1 = hardwareMap.get(Servo.class, "flowerRamp1");
-        flowerRamp2 = hardwareMap.get(Servo.class, "flowerRamp2");
-        flowerRamp2.setDirection(Servo.Direction.REVERSE);
 
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -212,13 +209,10 @@ public class TeleOpRebirth extends LinearOpMode {
 
             if (gamepad2.dpadLeftWasPressed()) {
                 flowerRamp1.setPosition(0.1155);
-                flowerRamp2.setPosition(0.1155);
             } else if (gamepad2.dpadUpWasPressed()) {
                 flowerRamp1.setPosition(0.429);
-                flowerRamp2.setPosition(0.429);
             } else if (gamepad2.dpadRightWasPressed()) {
                 flowerRamp1.setPosition(0.5);
-                flowerRamp2.setPosition(0.5);
             }
 
 //            if (gamepad2.left_trigger_pressed) {
@@ -228,12 +222,11 @@ public class TeleOpRebirth extends LinearOpMode {
 //            } else {
 //                turretServo.setPower(0);
 //            }
-
-//            if (gamepad1.dpadUpWasPressed() && currentVel < 2360) {
-//                currentVel += 236;
-//            } else if (gamepad1.dpadDownWasPressed() && currentVel > 0) {
-//                currentVel -= 236;
-            /*}*/  if (gamepad2.dpadUpWasPressed() && currentVel < 3250) {
+            if (gamepad1.dpadUpWasPressed() && currentVel < 3250) {
+                currentVel += 250;
+            } else if (gamepad1.dpadDownWasPressed() && currentVel > 2500) {
+                currentVel -= 250;
+            } else if (gamepad2.dpadUpWasPressed() && currentVel < 3250) {
                 currentVel += 250;
             } else if (gamepad2.dpadDownWasPressed() && currentVel > 2500) {
                 currentVel -= 250;
