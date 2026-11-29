@@ -222,11 +222,11 @@ public class TeleOpRebirth extends LinearOpMode {
 //            } else {
 //                turretServo.setPower(0);
 //            }
-            if (gamepad1.dpadUpWasPressed() && currentVel < 3250) {
+            if (gamepad1.dpadUpWasPressed() && currentVel < 6000) {
                 currentVel += 250;
             } else if (gamepad1.dpadDownWasPressed() && currentVel > 2500) {
                 currentVel -= 250;
-            } else if (gamepad2.dpadUpWasPressed() && currentVel < 3250) {
+            } else if (gamepad2.dpadUpWasPressed() && currentVel < 6000) {
                 currentVel += 250;
             } else if (gamepad2.dpadDownWasPressed() && currentVel > 2500) {
                 currentVel -= 250;
