@@ -199,7 +199,7 @@ public class TeleOpRebirth extends LinearOpMode {
             }
 
             if (typeToggle) {
-                shooterServo.setPosition(0.47);
+                shooterServo.setPosition(0.464);
                 //shooterLight.setPosition(0.388);
             } else {
                 shooterServo.setPosition(0);

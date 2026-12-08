@@ -69,17 +69,17 @@ public class ShootNPark extends OpMode {
             sequential(
                     instant(() -> {
                         stop = false;
-                        rpm = 3150;
+                        rpm = 3200;
                     }),
-                    waitMs(2500),
+                    waitMs(2000),
                     instant(() -> {
                         turretTransfer.setPower(1);
                     }),
-                    waitMs(1000),
+                    waitMs(500),
                     instant(() -> {
                         intakeMotor.setPower(1);
                     }),
-                    waitMs(2500),
+                    waitMs(2200),
                     instant(() -> {
                             stop = true;
                             rpm = 0;
@@ -93,7 +93,7 @@ public class ShootNPark extends OpMode {
             })
     );
 
-    Command polRamp = instant(() -> shooterServo.setPosition(1));
+    Command polRamp = instant(() -> shooterServo.setPosition(0.53));
     Command nectRamp = instant(() -> shooterServo.setPosition(0));
 
     private Command routine() {
