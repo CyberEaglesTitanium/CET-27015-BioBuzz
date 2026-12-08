@@ -34,7 +34,7 @@ public class TeleOpRebirth extends LinearOpMode {
     public Servo shooterServo;
     public Servo shooterLight;
 
-    public CRServo turretServo;
+    public Servo turretServo;
     public DcMotor turretTransfer;
 
     public Servo flowerRamp1;
@@ -113,7 +113,7 @@ public class TeleOpRebirth extends LinearOpMode {
         shooterServo.setDirection(Servo.Direction.REVERSE);
         shooterLight = hardwareMap.get(Servo.class, "shooterLight");
 
-        turretServo = hardwareMap.get(CRServo.class, "turretServo");
+        turretServo = hardwareMap.get(Servo.class, "turretServo");
         turretTransfer = hardwareMap.get(DcMotor.class, "turretTransfer");
         turretTransfer.setDirection(DcMotorSimple.Direction.REVERSE);
 //        magLimit = hardwareMap.get(DigitalChannel.class, "magLimit");
@@ -199,11 +199,17 @@ public class TeleOpRebirth extends LinearOpMode {
             }
 
             if (typeToggle) {
-                shooterServo.setPosition(1);
+                shooterServo.setPosition(0.47);
                 //shooterLight.setPosition(0.388);
             } else {
                 shooterServo.setPosition(0);
                 //shooterLight.setPosition(0.7);
+            }
+
+            if (gamepad1.leftTriggerWasPressed()) {
+                turretServo.setPosition(0.045);
+            } else if (gamepad1.rightTriggerWasPressed()) {
+                turretServo.setPosition(0.8825);
             }
 
             if (gamepad1.bWasPressed()) {
@@ -224,13 +230,6 @@ public class TeleOpRebirth extends LinearOpMode {
                 flowerRamp1.setPosition(0.5);
             }
 
-//            if (gamepad2.left_trigger_pressed) {
-//                turretServo.setPower(1);
-//            } else if (gamepad2.right_trigger_pressed) {
-//                turretServo.setPower(-1);
-//            } else {
-//                turretServo.setPower(0);
-//            }
             if (gamepad1.dpadUpWasPressed() && currentVel < 6000) {
                 currentVel += 250;
             } else if (gamepad1.dpadDownWasPressed() && currentVel > 2500) {

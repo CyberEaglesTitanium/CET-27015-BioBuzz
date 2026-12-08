@@ -46,12 +46,12 @@ public class TwoTipShoot extends OpMode {
 
     private final Pose start = poseFactory.of(56, 9, 90);
     private final Pose path1 = poseFactory.of(56, 9, 90);
-    private final Pose point2 = poseFactory.of(9.5, 10.5, -95);
-    private final Pose point2Control1 = poseFactory.of(59.4574, 36.1096, 0);
-    private final Pose point2Control2 = poseFactory.of(17.502, 31.8192, 0);
-    private final Pose point2Control3 = poseFactory.of(9.4, 27.5035, 0);
+    private final Pose point2 = poseFactory.of(11.5, 48, 180);
+    private final Pose point2Control1 = poseFactory.of(52.76, 36.36, 0);
+    private final Pose point2Control2 = poseFactory.of(41.57, 32.32, 0);
+    private final Pose point2Control3 = poseFactory.of(52.32, 48.59, 0);
     private final Pose point3 = poseFactory.of(33.6131, 124.7137, -55);
-    private final Pose point3Control1 = poseFactory.of(7.7999, 38.6809, 0);
+    private final Pose point3Control1 = poseFactory.of(25.66, 45.88, 0);
     private final Pose point3Control2 = poseFactory.of(37.9219, 51.8774, 0);
     private final Pose point3Control3 = poseFactory.of(12.901, 116.2239, 0);
     private final Pose point3Control4 = poseFactory.of(53.0011, 104.8092, 0);
@@ -134,7 +134,7 @@ public class TwoTipShoot extends OpMode {
                     instant(() -> {
                         intakeMotor.setPower(1);
                     }),
-                    waitMs(2000),
+                    waitMs(2200),
                     instant(() -> {
                         stop = true;
                         rpm = 0;
@@ -144,7 +144,7 @@ public class TwoTipShoot extends OpMode {
             )
     );
 
-    Command polRamp = instant(() -> shooterServo.setPosition(1));
+    Command polRamp = instant(() -> shooterServo.setPosition(0.47));
     Command nectRamp = instant(() -> shooterServo.setPosition(0));
     Command intakeOn = instant(() -> intakeMotor.setPower(1));
     Command intakeOff = instant(() -> intakeMotor.setPower(0));
@@ -152,13 +152,13 @@ public class TwoTipShoot extends OpMode {
     private Command routine() {
         return sequential(
                 polRamp,
-                launch,
+                launchDown,
     //            nectRamp,
                 parallel(
                         follow(follower, path2()),
                         intakeOn
                 ),
-                waitMs(1000),
+                waitMs(1700),
                 intakeOff,
                 follow(follower, path3()),
                 launchDown,
@@ -166,7 +166,7 @@ public class TwoTipShoot extends OpMode {
                         follow(follower, path4()),
                         intakeOn
                 ),
-                waitMs(1500),
+                waitMs(1700),
                 follow(follower, path5()),
                 launch,
                 follow(follower, path6())
