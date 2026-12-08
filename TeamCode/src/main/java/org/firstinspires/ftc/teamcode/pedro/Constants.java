@@ -36,7 +36,7 @@ public class Constants {
                 c.name.set("otos");
                 c.linearScalar.set(1.0);
                 c.angularScalar.set(0.9913);
-                c.offset.set(new Pose(-4.33, 0, Math.toRadians(90)));
+                c.offset.set(new Pose(0, 4.33, Math.toRadians(90)));
                 c.linearUnit.set(DistanceUnit.INCH);
             }
     );

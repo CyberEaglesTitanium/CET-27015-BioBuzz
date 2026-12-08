@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.pedropathing.follower.Follower;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -14,6 +15,7 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.meta.FlywheelClass;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp (name = "TeleOp^3")
 public class TeleOpRebirth extends LinearOpMode {
@@ -57,6 +59,8 @@ public class TeleOpRebirth extends LinearOpMode {
     public double lastRecordedArea;
     public LLResult result;
     public boolean limetoggle = false;
+
+    public Follower follower;
 
 
     public void whereAmI() {
@@ -124,9 +128,14 @@ public class TeleOpRebirth extends LinearOpMode {
         limelight.start();
         limelight.pipelineSwitch(0);
 
+        follower = Constants.createFollower(hardwareMap);
+
         waitForStart();
         while(opModeIsActive()) {
+            follower.update();
+
             telemetry.addData("Shooter RPM", shooter.getRPMMotor2());
+            telemetry.addData("Pose", follower.pose());
             telemetry.update();
 
             double leftFrontPower;
@@ -193,7 +202,7 @@ public class TeleOpRebirth extends LinearOpMode {
                 shooterServo.setPosition(1);
                 //shooterLight.setPosition(0.388);
             } else {
-                shooterServo.setPosition(0.47);
+                shooterServo.setPosition(0);
                 //shooterLight.setPosition(0.7);
             }
 

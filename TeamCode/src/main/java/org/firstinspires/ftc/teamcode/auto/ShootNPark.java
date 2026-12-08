@@ -22,6 +22,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.meta.FlywheelClass;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Shoot!!")
@@ -31,14 +32,15 @@ public class ShootNPark extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(36, 9, 0);
-    private final Pose path1 = poseFactory.of(30, 12, 50);
-    private final Pose point2Start = poseFactory.of(30, 12, 50);
+    private final Pose path1 = poseFactory.of(32, 18, 49);
+    private final Pose point2Start = poseFactory.of(32, 18, 49);
     private final Pose point2 = poseFactory.of(14, 90, 0);
     private final Pose point2Control1 = poseFactory.of(19, 33, 0);
 
     // motors
-    public DcMotorEx shooterMotor1;
-    public DcMotorEx shooterMotor2;
+    FlywheelClass shooter = new FlywheelClass();
+    int rpm = 0;
+    boolean stop = true;
     public Servo shooterServo;
 
     public DcMotor turretTransfer;
@@ -47,7 +49,6 @@ public class ShootNPark extends OpMode {
 
     // servos
     public Servo flowerRamp1;
-    public Servo flowerRamp2;
 
     // the timer!!
     private Timer commandTimer = new Timer();
@@ -62,14 +63,13 @@ public class ShootNPark extends OpMode {
 
     Command launch = sequential(
             instant(() -> {
-                flowerRamp1.setPosition(0.2215);
-                flowerRamp2.setPosition(0.7785);
+                flowerRamp1.setPosition(0.1155);
             }),
             waitMs(1000),
             sequential(
                     instant(() -> {
-                        shooterMotor1.setVelocity(1416);
-                        shooterMotor2.setVelocity(1416);
+                        stop = false;
+                        rpm = 3150;
                     }),
                     waitMs(2500),
                     instant(() -> {
@@ -81,8 +81,8 @@ public class ShootNPark extends OpMode {
                     }),
                     waitMs(2500),
                     instant(() -> {
-                            shooterMotor1.setVelocity(0);
-                            shooterMotor2.setVelocity(0);
+                            stop = true;
+                            rpm = 0;
                             intakeMotor.setPower(0);
                             turretTransfer.setPower(0);
                     })
@@ -90,7 +90,6 @@ public class ShootNPark extends OpMode {
             waitMs(200),
             instant(() -> {
                 flowerRamp1.setPosition(0.5);
-                flowerRamp2.setPosition(0.5);
             })
     );
 
@@ -111,12 +110,7 @@ public class ShootNPark extends OpMode {
 
     @Override
     public void init() {
-        shooterMotor1 = hardwareMap.get(DcMotorEx.class, "shootMotor");
-        shooterMotor2 = hardwareMap.get(DcMotorEx.class, "shootMotor2");
-        shooterMotor1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
-        shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooter.init(hardwareMap);
         shooterServo = hardwareMap.get(Servo.class, "shooterServo");
         shooterServo.setDirection(Servo.Direction.REVERSE);
 
@@ -127,8 +121,6 @@ public class ShootNPark extends OpMode {
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         flowerRamp1 = hardwareMap.get(Servo.class, "flowerRamp1");
-        flowerRamp2 = hardwareMap.get(Servo.class, "flowerRamp2");
-        flowerRamp2.setDirection(Servo.Direction.REVERSE);
 
         Scheduler.reset();
 
@@ -143,6 +135,12 @@ public class ShootNPark extends OpMode {
 
     @Override
     public void loop() {
+        if (!stop) {
+            shooter.setRPM(rpm);
+        } else {
+            shooter.stopMotor();
+        }
+
         follower.update();
         Scheduler.execute();
     }

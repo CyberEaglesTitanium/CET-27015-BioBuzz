@@ -55,7 +55,8 @@ public class GardenMeasure extends OpMode {
                 follow(follower, path2()),
                 waitMs(5000),
                 follow(follower, path3()),
-                waitMs(5000)
+                waitMs(5000),
+                follow(follower, path4())
         );
     }
 
